@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+results/*
+!results/.gitkeep
+!results/comparison.csv
+!results/detailed_results.csv
+!results/failure_injection.json
+!results/run_metadata.json

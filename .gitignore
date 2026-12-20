@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+*.zip
+.DS_Store
+
+# Старый рабочий дубль ноутбука; сдаваемая версия имеет русское имя.
+homeworks/homework-01/homework1_llm_workflow.ipynb
+

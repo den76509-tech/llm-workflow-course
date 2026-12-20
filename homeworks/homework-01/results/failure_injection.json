@@ -1,0 +1,12 @@
+{
+  "case_id": "R01",
+  "failed_stage": "action",
+  "result_status": "partial",
+  "fallback_urgency": "medium",
+  "fallback_action": "Передать отзыв на ручную проверку.",
+  "warnings": [
+    "action: Искусственная ошибка этапа 'action'"
+  ],
+  "llm_calls": 3,
+  "conclusion": "Pipeline returned a valid partial result and delegated the missing decision to manual review instead of crashing."
+}

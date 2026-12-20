@@ -1,0 +1,3 @@
+﻿backend,architecture,success_rate,quality_score,avg_latency_s,avg_llm_calls,avg_total_tokens,total_cost_usd
+openrouter:openrouter/free,one_shot,0.583,0.583,16.827076,1.667,1033.2,0.0
+openrouter:openrouter/free,workflow,0.75,0.658,25.38331,4.833,2126.8,0.0

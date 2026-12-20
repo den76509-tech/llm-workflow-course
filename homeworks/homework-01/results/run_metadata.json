@@ -1,0 +1,7 @@
+{
+  "backend": "openrouter:openrouter/free",
+  "test_cases": 12,
+  "ambiguous_cases": 5,
+  "quality_formula": "0.40*sentiment + 0.35*category + 0.25*urgency",
+  "note": "live OpenRouter experiment"
+}

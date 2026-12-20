@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R01",
+    "text": "Качество отличное, пользуюсь неделю и полностью доволен покупкой.",
+    "expected_sentiment": "positive",
+    "expected_category": "product_quality",
+    "expected_urgency": "low",
+    "ambiguous": false,
+    "note": "Явно положительный отзыв"
+  },
+  {
+    "id": "R02",
+    "text": "Заказ опоздал на неделю, курьер не предупредил. Это неприемлемо.",
+    "expected_sentiment": "negative",
+    "expected_category": "delivery",
+    "expected_urgency": "high",
+    "ambiguous": false,
+    "note": "Серьёзная задержка доставки"
+  },
+  {
+    "id": "R03",
+    "text": "Оператор поддержки ответил быстро и вежливо, вопрос решён.",
+    "expected_sentiment": "positive",
+    "expected_category": "support",
+    "expected_urgency": "low",
+    "ambiguous": false,
+    "note": "Положительная оценка поддержки"
+  },
+  {
+    "id": "R04",
+    "text": "Деньги списали дважды, возврата до сих пор нет. Нужна помощь срочно.",
+    "expected_sentiment": "negative",
+    "expected_category": "billing",
+    "expected_urgency": "high",
+    "ambiguous": false,
+    "note": "Финансовый риск"
+  },
+  {
+    "id": "R05",
+    "text": "Доставка быстрая, но товар оказался бракованным и не работает.",
+    "expected_sentiment": "mixed",
+    "expected_category": "product_quality",
+    "expected_urgency": "high",
+    "ambiguous": true,
+    "note": "Две темы с разным знаком; важнее дефект товара"
+  },
+  {
+    "id": "R06",
+    "text": "Ну да, приложение «прекрасное» — снова вылетело при оплате.",
+    "expected_sentiment": "negative",
+    "expected_category": "billing",
+    "expected_urgency": "high",
+    "ambiguous": true,
+    "note": "Сарказм и пересечение функциональности с оплатой"
+  },
+  {
+    "id": "R07",
+    "text": "Есть ли в приложении тёмная тема? В настройках не нашёл.",
+    "expected_sentiment": "neutral",
+    "expected_category": "functionality",
+    "expected_urgency": "low",
+    "ambiguous": true,
+    "note": "Вопрос вместо классического отзыва"
+  },
+  {
+    "id": "R08",
+    "text": "Нормально.",
+    "expected_sentiment": "neutral",
+    "expected_category": "other",
+    "expected_urgency": "low",
+    "ambiguous": true,
+    "note": "Крайне короткое сообщение"
+  },
+  {
+    "id": "R09",
+    "text": "Цена отличная, но коробка пришла помятая. Сам товар цел.",
+    "expected_sentiment": "mixed",
+    "expected_category": "packaging",
+    "expected_urgency": "medium",
+    "ambiguous": true,
+    "note": "Смешанная оценка и отдельный аспект упаковки"
+  },
+  {
+    "id": "R10",
+    "text": "Третий день нет ответа от поддержки, проблема не решена.",
+    "expected_sentiment": "negative",
+    "expected_category": "support",
+    "expected_urgency": "high",
+    "ambiguous": false,
+    "note": "Эскалация поддержки"
+  },
+  {
+    "id": "R11",
+    "text": "Добавьте, пожалуйста, экспорт отчёта в PDF — сейчас приходится копировать вручную.",
+    "expected_sentiment": "neutral",
+    "expected_category": "functionality",
+    "expected_urgency": "medium",
+    "ambiguous": false,
+    "note": "Запрос функции"
+  },
+  {
+    "id": "R12",
+    "text": "СУПЕР! Товар идеальный, всё соответствует описанию.",
+    "expected_sentiment": "positive",
+    "expected_category": "product_quality",
+    "expected_urgency": "low",
+    "ambiguous": false,
+    "note": "Эмоциональный положительный отзыв"
+  }
+]
