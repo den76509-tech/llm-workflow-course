@@ -1,0 +1,15 @@
+{
+  "backend": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+  "test_cases": 12,
+  "generation_modes": [
+    "prompt_only",
+    "json_schema"
+  ],
+  "max_retries": 2,
+  "invalid_response_samples": 5,
+  "execution_order": "all prompt_only cases, then all json_schema cases",
+  "free_tier_limit": 50,
+  "limit_effect": "The daily free-model limit was exhausted after JSON Schema case R03. Full-mode aggregates are retained as operational evidence but are not a fair quality comparison.",
+  "comparable_subset": "R01-R03 completed in both modes before the daily-limit failures; see live_comparable_subset.csv",
+  "note": "live experiment using the same model and inputs for both modes"
+}

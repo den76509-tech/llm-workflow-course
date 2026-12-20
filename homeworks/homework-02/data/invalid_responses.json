@@ -1,0 +1,27 @@
+[
+  {
+    "id": "I01",
+    "description": "Оборванный JSON",
+    "raw_response": "{\"review_id\":\"I01\",\"sentiment\":\"negative\""
+  },
+  {
+    "id": "I02",
+    "description": "Отсутствуют обязательные поля",
+    "raw_response": "{\"review_id\":\"I02\",\"sentiment\":\"neutral\",\"category\":\"other\"}"
+  },
+  {
+    "id": "I03",
+    "description": "Недопустимый enum и confidence вне диапазона",
+    "raw_response": "{\"review_id\":\"I03\",\"sentiment\":\"angry\",\"category\":\"support\",\"urgency\":\"critical\",\"aspects\":[\"поддержка\"],\"summary\":\"Пользователь не получил ответ поддержки.\",\"customer_request\":null,\"recommended_action\":\"Передать обращение старшему специалисту.\",\"confidence\":1.4,\"requires_human_review\":true}"
+  },
+  {
+    "id": "I04",
+    "description": "Лишнее поле запрещено extra=forbid",
+    "raw_response": "{\"review_id\":\"I04\",\"sentiment\":\"positive\",\"category\":\"product_quality\",\"urgency\":\"low\",\"aspects\":[\"качество товара\"],\"summary\":\"Пользователь полностью доволен качеством товара.\",\"customer_request\":null,\"recommended_action\":\"Поблагодарить пользователя за положительный отзыв.\",\"confidence\":0.95,\"requires_human_review\":false,\"internal_note\":\"лишнее поле\"}"
+  },
+  {
+    "id": "I05",
+    "description": "Python-only бизнес-правило: high требует ручной проверки",
+    "raw_response": "{\"review_id\":\"I05\",\"sentiment\":\"negative\",\"category\":\"billing\",\"urgency\":\"high\",\"aspects\":[\"двойное списание\"],\"summary\":\"Пользователь сообщает о повторном списании средств.\",\"customer_request\":\"Вернуть деньги\",\"recommended_action\":\"Проверить транзакции и сообщить срок возврата.\",\"confidence\":0.91,\"requires_human_review\":false}"
+  }
+]

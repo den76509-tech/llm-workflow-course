@@ -1,0 +1,25 @@
+{
+  "retry_then_success": {
+    "status": "ok",
+    "attempts": 2,
+    "errors": [
+      "json_syntax",
+      null
+    ],
+    "feedback_sent_on_retry": true,
+    "downstream_executed": true,
+    "queue": "finance"
+  },
+  "retry_exhausted": {
+    "status": "error",
+    "attempts": 3,
+    "errors": [
+      "pydantic_validation",
+      "pydantic_validation",
+      "pydantic_validation"
+    ],
+    "downstream_executed": false,
+    "decision": null,
+    "final_error": "1 validation error for StructuredReview\n  Value error, high urgency requires human review [type=value_error, input_value={'review_id': 'DEMO-2', '...es_human_review': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+  }
+}

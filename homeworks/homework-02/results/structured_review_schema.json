@@ -1,0 +1,102 @@
+{
+  "additionalProperties": false,
+  "description": "Strict contract for the validated review-analysis stage.\n\nJSON Schema describes the types, enums, required fields and Field bounds.\nThe cross-field business rules in ``validate_risk_flags`` are Python-only\nchecks and therefore still run after every provider response.",
+  "properties": {
+    "review_id": {
+      "maxLength": 40,
+      "minLength": 1,
+      "pattern": "^[A-Za-zА-Яа-я0-9_-]+$",
+      "title": "Review Id",
+      "type": "string"
+    },
+    "sentiment": {
+      "enum": [
+        "positive",
+        "neutral",
+        "negative",
+        "mixed"
+      ],
+      "title": "Sentiment",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "product_quality",
+        "delivery",
+        "support",
+        "billing",
+        "functionality",
+        "packaging",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "urgency": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Urgency",
+      "type": "string"
+    },
+    "aspects": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6,
+      "minItems": 1,
+      "title": "Aspects",
+      "type": "array"
+    },
+    "summary": {
+      "maxLength": 300,
+      "minLength": 10,
+      "title": "Summary",
+      "type": "string"
+    },
+    "customer_request": {
+      "anyOf": [
+        {
+          "maxLength": 240,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Customer Request"
+    },
+    "recommended_action": {
+      "maxLength": 400,
+      "minLength": 10,
+      "title": "Recommended Action",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "requires_human_review": {
+      "title": "Requires Human Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "review_id",
+    "sentiment",
+    "category",
+    "urgency",
+    "aspects",
+    "summary",
+    "customer_request",
+    "recommended_action",
+    "confidence",
+    "requires_human_review"
+  ],
+  "title": "StructuredReview",
+  "type": "object"
+}

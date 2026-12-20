@@ -7,6 +7,7 @@
 | Этап | Тема | Статус | Материалы |
 | --- | --- | --- | --- |
 | ДЗ № 1 | Базовый LLM-workflow: One-shot и Routing + Parallel | Выполнено | [`homeworks/homework-01`](homeworks/homework-01) |
+| ДЗ № 2 | Structured Outputs, Pydantic-валидация и retry | Выполнено | [`homeworks/homework-02`](homeworks/homework-02) |
 
 Следующие работы будут размещаться в каталогах `homeworks/homework-02`, `homeworks/homework-03` и далее. Защита проекта проводится по ветке `main`.
 
@@ -37,6 +38,23 @@
 
 Подробная методика, архитектурная схема, обработка ошибок и разбор отдельных примеров приведены в [README первого задания](homeworks/homework-01/README.md).
 
+### Итоги ДЗ № 2
+
+Во втором этапе тот же анализатор получил строгий контракт `StructuredReview`, сравнение Prompt-only и нативного JSON Schema, диагностический retry с максимум двумя повторами и защитную границу перед следующим компонентом workflow.
+
+Живой OpenRouter-прогон использовал одну модель `nvidia/nemotron-3.5-super-vl:free`. Полный результат сохранён, но после третьего случая JSON Schema бесплатная квота в 50 запросов была исчерпана, поэтому для прямого сравнения используется общий завершённый поднабор `R01–R03`:
+
+| Метрика по R01–R03 | Prompt-only | JSON Schema |
+| --- | ---: | ---: |
+| Корректный JSON с первой попытки | 0.333 | 1.000 |
+| Pydantic с первой попытки | 0.000 | 1.000 |
+| Валидный результат после retry | 0.667 | 1.000 |
+| Среднее число retry | 1.333 | 0.000 |
+| Среднее время, с | 57.614 | 9.445 |
+| Средние токены | 3495.3 | 1499.7 |
+
+На сопоставимом поднаборе JSON Schema сформировал все ответы валидными с первой попытки, потребовал меньше половины токенов и оказался примерно в шесть раз быстрее. Выборка мала, а полный прогон искажён лимитом API, поэтому вывод относится к надёжности формата в данном эксперименте. Общий архитектурный вывод: нативный JSON Schema сокращает форматные ошибки, однако Pydantic остаётся обязательным для пользовательских и межполевых бизнес-правил. После исчерпания retry система возвращает явную ошибку и не запускает downstream-компонент. Подробности приведены в [README второго задания](homeworks/homework-02/README.md).
+
 ## Быстрый запуск ДЗ № 1
 
 Требуется Python 3.10 или новее.
@@ -50,11 +68,20 @@ python -m unittest discover -s tests -v
 python run_experiment.py --backend mock
 ```
 
+Для запуска эксперимента ДЗ № 2:
+
+```powershell
+cd ../homework-02
+python -m unittest discover -s tests -v
+python run_structured_experiment.py --backend mock
+```
+
 Для запуска через OpenRouter ключ передаётся только через переменную окружения:
 
 ```powershell
 $env:OPENROUTER_API_KEY = "ваш_ключ"
-python run_experiment.py --backend openrouter
+$env:OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+python run_structured_experiment.py --backend openrouter
 ```
 
 API-ключи, пароли, `.env` и другие секреты в репозиторий не добавляются.

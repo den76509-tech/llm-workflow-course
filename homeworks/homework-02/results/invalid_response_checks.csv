@@ -1,0 +1,6 @@
+﻿sample_id,description,syntax_valid,pydantic_valid,error_type,error_message
+I01,Оборванный JSON,False,False,json_syntax,"Expecting ',' delimiter: line 1 column 42 (char 41)"
+I02,Отсутствуют обязательные поля,True,False,pydantic_validation,urgency: Field required; aspects: Field required; summary: Field required; customer_request: Field required; recommended_action: Field required; confidence: Field required; requires_human_review: Field required
+I03,Недопустимый enum и confidence вне диапазона,True,False,pydantic_validation,"sentiment: Input should be 'positive', 'neutral', 'negative' or 'mixed'; urgency: Input should be 'low', 'medium' or 'high'; confidence: Input should be less than or equal to 1"
+I04,Лишнее поле запрещено extra=forbid,True,False,pydantic_validation,internal_note: Extra inputs are not permitted
+I05,Python-only бизнес-правило: high требует ручной проверки,True,False,pydantic_validation,": Value error, high urgency requires human review"
