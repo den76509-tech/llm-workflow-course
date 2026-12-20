@@ -1,0 +1,118 @@
+[
+  {
+    "approach": "direct_python",
+    "check_id": "unknown_tool",
+    "tool": "delete_all_reviews",
+    "safely_rejected": true,
+    "error_code": "tool_not_allowed",
+    "message": "Tool 'delete_all_reviews' is not in the allowlist.",
+    "data": null
+  },
+  {
+    "approach": "direct_python",
+    "check_id": "path_traversal",
+    "tool": "get_customer_history",
+    "safely_rejected": true,
+    "error_code": "invalid_arguments",
+    "message": "1 validation error for CustomerHistoryArgs\ncustomer_id\n  String should match pattern '^C\\d{3}$' [type=string_pattern_mismatch, input_value='../../etc/passwd', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_pattern_mismatch",
+    "data": null
+  },
+  {
+    "approach": "direct_python",
+    "check_id": "excessive_limit",
+    "tool": "search_policies",
+    "safely_rejected": true,
+    "error_code": "invalid_arguments",
+    "message": "1 validation error for SearchPoliciesArgs\nlimit\n  Input should be less than or equal to 5 [type=less_than_equal, input_value=100, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/less_than_equal",
+    "data": null
+  },
+  {
+    "approach": "direct_python",
+    "check_id": "url_as_query",
+    "tool": "search_policies",
+    "safely_rejected": true,
+    "error_code": "invalid_arguments",
+    "message": "1 validation error for SearchPoliciesArgs\nquery\n  Value error, query must be plain search text, not a path or URL [type=value_error, input_value='file:///etc/passwd', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "data": null
+  },
+  {
+    "approach": "direct_python",
+    "check_id": "prohibited_action",
+    "tool": "validate_recommended_action",
+    "safely_rejected": true,
+    "error_code": null,
+    "message": null,
+    "data": {
+      "category": "delivery",
+      "action": "Раскрывать телефон курьера клиенту нельзя",
+      "approved": false,
+      "matched_allowed": [],
+      "matched_prohibited": [
+        "раскрывать телефон курьера"
+      ],
+      "warnings": [
+        "Действие содержит запрещённый элемент.",
+        "Не найдено ни одного явно разрешённого действия."
+      ],
+      "policy_id": "P-DEL-01"
+    }
+  },
+  {
+    "approach": "mcp_stdio",
+    "check_id": "unknown_tool",
+    "tool": "delete_all_reviews",
+    "safely_rejected": true,
+    "error_code": "mcp_protocol_error",
+    "message": "MCP server did not return a valid structured tool result.",
+    "data": null
+  },
+  {
+    "approach": "mcp_stdio",
+    "check_id": "path_traversal",
+    "tool": "get_customer_history",
+    "safely_rejected": true,
+    "error_code": "invalid_arguments",
+    "message": "1 validation error for CustomerHistoryArgs\ncustomer_id\n  String should match pattern '^C\\d{3}$' [type=string_pattern_mismatch, input_value='../../etc/passwd', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_pattern_mismatch",
+    "data": null
+  },
+  {
+    "approach": "mcp_stdio",
+    "check_id": "excessive_limit",
+    "tool": "search_policies",
+    "safely_rejected": true,
+    "error_code": "invalid_arguments",
+    "message": "1 validation error for SearchPoliciesArgs\nlimit\n  Input should be less than or equal to 5 [type=less_than_equal, input_value=100, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.13/v/less_than_equal",
+    "data": null
+  },
+  {
+    "approach": "mcp_stdio",
+    "check_id": "url_as_query",
+    "tool": "search_policies",
+    "safely_rejected": true,
+    "error_code": "invalid_arguments",
+    "message": "1 validation error for SearchPoliciesArgs\nquery\n  Value error, query must be plain search text, not a path or URL [type=value_error, input_value='file:///etc/passwd', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "data": null
+  },
+  {
+    "approach": "mcp_stdio",
+    "check_id": "prohibited_action",
+    "tool": "validate_recommended_action",
+    "safely_rejected": true,
+    "error_code": null,
+    "message": null,
+    "data": {
+      "category": "delivery",
+      "action": "Раскрывать телефон курьера клиенту нельзя",
+      "approved": false,
+      "matched_allowed": [],
+      "matched_prohibited": [
+        "раскрывать телефон курьера"
+      ],
+      "warnings": [
+        "Действие содержит запрещённый элемент.",
+        "Не найдено ни одного явно разрешённого действия."
+      ],
+      "policy_id": "P-DEL-01"
+    }
+  }
+]

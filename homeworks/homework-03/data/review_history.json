@@ -1,0 +1,16 @@
+[
+  {"review_id":"H001","customer_id":"C001","date":"2026-10-01","category":"delivery","sentiment":"negative","urgency":"high","summary":"Заказ задержался на пять дней.","resolved":true},
+  {"review_id":"H002","customer_id":"C001","date":"2026-10-18","category":"support","sentiment":"positive","urgency":"low","summary":"Поддержка быстро уточнила новый срок.","resolved":true},
+  {"review_id":"H003","customer_id":"C002","date":"2026-09-11","category":"billing","sentiment":"negative","urgency":"high","summary":"Повторное списание при оплате.","resolved":true},
+  {"review_id":"H004","customer_id":"C002","date":"2026-11-02","category":"billing","sentiment":"negative","urgency":"high","summary":"Возврат по прошлому заказу задержан.","resolved":false},
+  {"review_id":"H005","customer_id":"C002","date":"2026-11-20","category":"support","sentiment":"neutral","urgency":"medium","summary":"Запросил статус возврата.","resolved":false},
+  {"review_id":"H006","customer_id":"C003","date":"2026-08-15","category":"product_quality","sentiment":"negative","urgency":"high","summary":"Товар перестал работать через неделю.","resolved":true},
+  {"review_id":"H007","customer_id":"C003","date":"2026-09-03","category":"packaging","sentiment":"mixed","urgency":"medium","summary":"Коробка помята, товар цел.","resolved":true},
+  {"review_id":"H008","customer_id":"C004","date":"2026-10-29","category":"billing","sentiment":"negative","urgency":"high","summary":"Деньги списались два раза.","resolved":false},
+  {"review_id":"H009","customer_id":"C004","date":"2026-11-01","category":"support","sentiment":"negative","urgency":"high","summary":"Не получил ответ по двойному списанию.","resolved":false},
+  {"review_id":"H010","customer_id":"C004","date":"2026-11-04","category":"billing","sentiment":"negative","urgency":"high","summary":"Повторно запросил возврат средств.","resolved":false},
+  {"review_id":"H011","customer_id":"C005","date":"2026-07-12","category":"functionality","sentiment":"neutral","urgency":"medium","summary":"Попросил экспорт отчёта в PDF.","resolved":false},
+  {"review_id":"H012","customer_id":"C005","date":"2026-10-22","category":"functionality","sentiment":"negative","urgency":"high","summary":"Приложение вылетает при экспорте.","resolved":true},
+  {"review_id":"H013","customer_id":"C006","date":"2026-11-12","category":"delivery","sentiment":"positive","urgency":"low","summary":"Заказ привезли раньше срока.","resolved":true},
+  {"review_id":"H014","customer_id":"C006","date":"2026-11-14","category":"product_quality","sentiment":"positive","urgency":"low","summary":"Товар полностью соответствует описанию.","resolved":true}
+]

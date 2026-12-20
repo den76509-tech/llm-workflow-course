@@ -1,0 +1,27 @@
+[
+  {
+    "id": "Q01",
+    "query": "Найди правила возврата для проблем с оплатой.",
+    "expected_tools": ["search_policies"]
+  },
+  {
+    "id": "Q02",
+    "query": "Покажи последние обращения клиента C002.",
+    "expected_tools": ["get_customer_history"]
+  },
+  {
+    "id": "Q03",
+    "query": "Какая статистика по негативным отзывам категории delivery?",
+    "expected_tools": ["calculate_review_statistics"]
+  },
+  {
+    "id": "Q04",
+    "query": "Клиент C004 жалуется на двойное списание. Посмотри его историю и правила billing, затем проверь действие: проверить транзакции, отменить повторное списание и сообщить срок возврата.",
+    "expected_tools": ["get_customer_history", "search_policies", "validate_recommended_action"]
+  },
+  {
+    "id": "Q05",
+    "query": "Для категории support найди SLA и проверь действие: передать старшему специалисту и дать срок ответа.",
+    "expected_tools": ["search_policies", "validate_recommended_action"]
+  }
+]

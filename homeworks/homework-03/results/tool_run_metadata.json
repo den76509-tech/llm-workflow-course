@@ -1,0 +1,7 @@
+{
+  "generated_at_utc": "2026-12-20T13:28:42.453985+00:00",
+  "model_backend": "deterministic RuleBasedToolModel",
+  "live_llm_status": "not_run_due_to_OpenRouter_free_quota",
+  "notes": "Transport comparison is reproducible and uses identical tools; real OpenRouter Tool Calling remains available in source.",
+  "test_cases": 5
+}
