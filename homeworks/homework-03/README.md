@@ -99,10 +99,9 @@ MCP-сервер написан на [официальном Python SDK `mcp`](h
 
 Требуется Python 3.10 или новее.
 
-Путь в первой команде указан для компьютера автора. На другом компьютере замените его на путь к скачанному репозиторию.
+Скачайте репозиторий и откройте в Проводнике папку, где лежат `README.md` и `homeworks`. В адресной строке Проводника введите `powershell` и нажмите Enter. Выполните команды ниже в этом окне PowerShell.
 
 ```powershell
-cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-03
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1

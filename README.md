@@ -97,10 +97,9 @@ RAG по семи регламентам сравнен на 17 размечен
 
 Требуется Python 3.10 или новее.
 
-Путь в первой команде указан для компьютера автора. На другом компьютере замените его на путь к скачанному репозиторию.
+Скачайте репозиторий с GitHub и распакуйте ZIP (или клонируйте его). Откройте в Проводнике папку, где лежат `README.md` и `homeworks`. В адресной строке Проводника введите `powershell` и нажмите Enter. Для каждого блока ниже открывайте PowerShell в этой папке: команды `cd` отсчитываются от корня проекта.
 
 ```powershell
-cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-01
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -112,7 +111,6 @@ python run_experiment.py --backend mock
 Для запуска эксперимента ДЗ № 2:
 
 ```powershell
-cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-02
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -124,7 +122,6 @@ python run_structured_experiment.py --backend mock
 Для запуска эксперимента ДЗ № 3:
 
 ```powershell
-cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-03
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -136,7 +133,6 @@ python run_tool_experiment.py
 Для запуска через OpenRouter ключ передаётся только через переменную окружения:
 
 ```powershell
-cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-02
 .\.venv\Scripts\Activate.ps1
 $env:OPENROUTER_API_KEY = "ваш_ключ"

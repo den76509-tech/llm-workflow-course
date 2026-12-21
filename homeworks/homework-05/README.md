@@ -62,11 +62,12 @@ Reranking и Multi-query Retrieval здесь не выбраны: при 21 ф�
 
 ## Запуск
 
-Путь в первой команде указан для компьютера автора. На другом компьютере замените его на путь к скачанному репозиторию.
+Скачайте репозиторий и откройте в Проводнике папку, где лежат `README.md` и `homeworks`. В адресной строке Проводника введите `powershell` и нажмите Enter. Выполните команды ниже в этом окне PowerShell.
 
 ```powershell
-cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-05
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python run_experiment.py
 python -m unittest discover -s tests -v
