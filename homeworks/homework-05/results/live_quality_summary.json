@@ -1,0 +1,10 @@
+{
+  "answerable_cases": 15,
+  "unanswerable_cases": 2,
+  "correctness": 1,
+  "completeness": 1,
+  "groundedness": 1,
+  "correct_refusal": 1,
+  "citation_validity": 1,
+  "avg_llm_tokens_answerable": 1017.9
+}

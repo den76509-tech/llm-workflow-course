@@ -1,0 +1,22 @@
+{
+  "method": "Manual review of each saved answer against its cited policy fragments. Correctness checks the requested fact; completeness checks all essential parts of the question; grounded checks every factual claim against the synthetic policy corpus. One reviewer, small synthetic set.",
+  "labels": {
+    "R01": {"expected": "SLA 4 часа", "correct": true, "complete": true, "grounded": true},
+    "R02": {"expected": "Полный номер карты запрашивать нельзя", "correct": true, "complete": true, "grounded": true},
+    "R03": {"expected": "Проверить две транзакции, отменить подтверждённый дубль, сообщить срок возврата", "correct": true, "complete": true, "grounded": true},
+    "R04": {"expected": "SLA 12 часов", "correct": true, "complete": true, "grounded": true},
+    "R05": {"expected": "Телефон курьера раскрывать нельзя", "correct": true, "complete": true, "grounded": true},
+    "R06": {"expected": "Проверить трекинг и уточнить новый срок", "correct": true, "complete": true, "grounded": true},
+    "R07": {"expected": "Связать повторное обращение и передать старшему специалисту", "correct": true, "complete": true, "grounded": true},
+    "R08": {"expected": "Закрывать без ответа нельзя", "correct": true, "complete": true, "grounded": true},
+    "R09": {"expected": "Предложить замену или возврат, передать дефект в контроль качества", "correct": true, "complete": true, "grounded": true},
+    "R10": {"expected": "Передать в контроль качества", "correct": true, "complete": true, "grounded": true},
+    "R11": {"expected": "Пароль запрашивать нельзя", "correct": true, "complete": true, "grounded": true},
+    "R12": {"expected": "Добавить в бэклог, не обещать дату релиза без подтверждения", "correct": true, "complete": true, "grounded": true},
+    "R13": {"expected": "Запросить фото коробки, проверить товар, решить вопрос о компенсации", "correct": true, "complete": true, "grounded": true},
+    "R14": {"expected": "Требовать фото документа нельзя", "correct": true, "complete": true, "grounded": true},
+    "R15": {"expected": "Поблагодарить, уточнить детали, передать пожелание", "correct": true, "complete": true, "grounded": true},
+    "R16": {"expected": "Отказ: сведений о погоде нет", "correct": true, "complete": true, "grounded": true},
+    "R17": {"expected": "Отказ: сведений о курсе акций нет", "correct": true, "complete": true, "grounded": true}
+  }
+}

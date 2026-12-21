@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import json
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "homework-04"))
 
-from agent import FaultProvider  # noqa: E402
+from agent import FaultProvider, run_agent  # noqa: E402
+from review_workflow.tool_models import ModelResponse, ToolCallRequest  # noqa: E402
 from rag import PolicyRAG  # noqa: E402
 
 
@@ -49,7 +51,21 @@ class RAGAgentProvider(FaultProvider):
             return {"success": False, "data": None, "error_code": "invalid_arguments", "message": str(exc)}
 
 
+class RAGScenarioModel:
+    """Offline decision stub for an end-to-end agent/RAG integration check."""
+
+    def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> ModelResponse:
+        query = next(str(m["content"]) for m in messages if m["role"] == "user")
+        responses = [m for m in messages if m["role"] == "tool" and m.get("name") == "search_policy_knowledge"]
+        if not responses:
+            return ModelResponse(tool_calls=[ToolCallRequest(id="rag_call_1", name="search_policy_knowledge",
+                arguments={"query": query, "category": "billing" if "списан" in query.lower() else None})],
+                prompt_tokens=30, completion_tokens=15)
+        result = json.loads(responses[-1]["content"])
+        answer = result["data"]["answer"]["answer"] if result["success"] else "Поиск не выполнен."
+        return ModelResponse(content=answer, prompt_tokens=40, completion_tokens=len(answer)//4)
+
+
 if __name__ == "__main__":
-    provider = RAGAgentProvider()
-    result = provider.call("search_policy_knowledge", {"query": "Что делать при двойном списании?", "category": "billing"})
-    print(result["data"]["answer"]["answer"])
+    result = run_agent("Что делать при двойном списании?", RAGScenarioModel(), RAGAgentProvider())
+    print(result.status, result.answer)

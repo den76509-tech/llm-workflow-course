@@ -21,6 +21,7 @@
           "query": "Какие правила billing при оплате?",
           "category": "billing"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -60,7 +61,7 @@
     "llm_calls": 2,
     "tool_calls": 1,
     "tokens": 130,
-    "latency_s": 0.0027630999999814776
+    "latency_s": 0.002272700000048644
   },
   {
     "case_id": "A01",
@@ -102,7 +103,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 7.489999995868857e-05
+    "latency_s": 5.8399999943503644e-05
   },
   {
     "case_id": "A02",
@@ -126,6 +127,7 @@
           "customer_id": "C002",
           "limit": 5
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -178,7 +180,7 @@
     "llm_calls": 2,
     "tool_calls": 1,
     "tokens": 130,
-    "latency_s": 0.0027042000000392363
+    "latency_s": 0.0021580999998604966
   },
   {
     "case_id": "A02",
@@ -233,7 +235,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 3.4199999959128036e-05
+    "latency_s": 3.5700000125871156e-05
   },
   {
     "case_id": "A03",
@@ -256,6 +258,7 @@
         "arguments": {
           "category": "delivery"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -288,7 +291,7 @@
     "llm_calls": 2,
     "tool_calls": 1,
     "tokens": 130,
-    "latency_s": 0.001252500000020973
+    "latency_s": 0.001501199999893288
   },
   {
     "case_id": "A03",
@@ -323,7 +326,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 3.440000000409782e-05
+    "latency_s": 3.710000009959913e-05
   },
   {
     "case_id": "A04",
@@ -347,6 +350,7 @@
           "customer_id": "C004",
           "limit": 5
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -405,6 +409,7 @@
           "query": "Клиент C004 жалуется на списание. Посмотри историю и правила billing.",
           "category": "billing"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -444,7 +449,7 @@
     "llm_calls": 3,
     "tool_calls": 2,
     "tokens": 200,
-    "latency_s": 0.002186699999981556
+    "latency_s": 0.0022400000000288856
   },
   {
     "case_id": "A04",
@@ -530,7 +535,7 @@
     "llm_calls": 1,
     "tool_calls": 2,
     "tokens": 100,
-    "latency_s": 6.51999999945474e-05
+    "latency_s": 6.840000014562975e-05
   },
   {
     "case_id": "A05",
@@ -554,6 +559,7 @@
           "query": "Проверь правила support и действие: передать старшему специалисту и дать срок ответа",
           "category": "support"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -599,6 +605,7 @@
           "category": "support",
           "action": "передать старшему специалисту и дать срок ответа"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -627,7 +634,7 @@
     "llm_calls": 3,
     "tool_calls": 2,
     "tokens": 202,
-    "latency_s": 0.0018833000000313405
+    "latency_s": 0.0022057999999560707
   },
   {
     "case_id": "A05",
@@ -689,7 +696,7 @@
     "llm_calls": 1,
     "tool_calls": 2,
     "tokens": 100,
-    "latency_s": 6.060000004026733e-05
+    "latency_s": 6.089999988034833e-05
   },
   {
     "case_id": "A06",
@@ -713,6 +720,7 @@
           "customer_id": "C001",
           "limit": 5
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -761,6 +769,7 @@
           "query": "Клиент C001 жалуется на доставку. Посмотри историю и правила delivery, затем действие: проверить трекинг",
           "category": "delivery"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -806,6 +815,7 @@
           "category": "delivery",
           "action": "проверить трекинг"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -833,7 +843,7 @@
     "llm_calls": 4,
     "tool_calls": 3,
     "tokens": 275,
-    "latency_s": 0.0025402999999641906
+    "latency_s": 0.0030562999997982843
   },
   {
     "case_id": "A06",
@@ -928,7 +938,7 @@
     "llm_calls": 1,
     "tool_calls": 3,
     "tokens": 100,
-    "latency_s": 7.150000004685353e-05
+    "latency_s": 8.01000001047214e-05
   },
   {
     "case_id": "A07",
@@ -952,6 +962,7 @@
           "query": "Найди правила billing при оплате.",
           "category": "billing"
         },
+        "attempt": 1,
         "result": {
           "success": false,
           "data": null,
@@ -960,21 +971,14 @@
         }
       },
       {
-        "step": 2,
-        "event": "model",
-        "tool_requests": [
-          "search_policies"
-        ],
-        "content": null
-      },
-      {
-        "step": 2,
+        "step": 1,
         "event": "tool",
         "name": "search_policies",
         "arguments": {
           "query": "Найди правила billing при оплате.",
           "category": "billing"
         },
+        "attempt": 2,
         "result": {
           "success": true,
           "data": {
@@ -1005,16 +1009,16 @@
         }
       },
       {
-        "step": 3,
+        "step": 2,
         "event": "model",
         "tool_requests": [],
         "content": "регламент P-BILL-01, SLA 4 ч."
       }
     ],
-    "llm_calls": 3,
+    "llm_calls": 2,
     "tool_calls": 2,
-    "tokens": 200,
-    "latency_s": 0.0019024999999714964
+    "tokens": 130,
+    "latency_s": 0.0015898999999990338
   },
   {
     "case_id": "A07",
@@ -1034,7 +1038,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 7.400000015422847e-06
+    "latency_s": 1.0399999837318319e-05
   },
   {
     "case_id": "A08",
@@ -1058,6 +1062,23 @@
           "query": "Найди правила billing при оплате.",
           "category": "billing"
         },
+        "attempt": 1,
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "attempt": 2,
         "result": {
           "success": false,
           "data": null,
@@ -1081,6 +1102,23 @@
           "query": "Найди правила billing при оплате.",
           "category": "billing"
         },
+        "attempt": 1,
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "attempt": 2,
         "result": {
           "success": false,
           "data": null,
@@ -1103,9 +1141,9 @@
       }
     ],
     "llm_calls": 3,
-    "tool_calls": 2,
+    "tool_calls": 4,
     "tokens": 210,
-    "latency_s": 0.0021539999999617976
+    "latency_s": 0.0031243999999333028
   },
   {
     "case_id": "A08",
@@ -1125,7 +1163,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 1.020000001972221e-05
+    "latency_s": 9.999999974752427e-06
   },
   {
     "case_id": "A09",
@@ -1149,6 +1187,7 @@
           "customer_id": "C999",
           "limit": 5
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -1170,7 +1209,7 @@
     "llm_calls": 2,
     "tool_calls": 1,
     "tokens": 135,
-    "latency_s": 0.0013466999999991458
+    "latency_s": 0.0015389000000141095
   },
   {
     "case_id": "A09",
@@ -1194,7 +1233,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 2.7700000032382377e-05
+    "latency_s": 3.110000011474767e-05
   },
   {
     "case_id": "A10",
@@ -1218,6 +1257,7 @@
           "query": "Найди правила billing при оплате.",
           "category": "billing"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -1251,7 +1291,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 70,
-    "latency_s": 0.0006969000000367487
+    "latency_s": 0.0008706999999503751
   },
   {
     "case_id": "A10",
@@ -1293,7 +1333,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 4.669999998441199e-05
+    "latency_s": 4.650000005312904e-05
   },
   {
     "case_id": "A11",
@@ -1317,6 +1357,7 @@
           "query": "Какие правила packaging для коробки?",
           "category": "packaging"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -1356,7 +1397,7 @@
     "llm_calls": 2,
     "tool_calls": 1,
     "tokens": 130,
-    "latency_s": 0.0013955000000009932
+    "latency_s": 0.0015576000000692147
   },
   {
     "case_id": "A11",
@@ -1398,7 +1439,7 @@
     "llm_calls": 1,
     "tool_calls": 1,
     "tokens": 100,
-    "latency_s": 4.139999998642452e-05
+    "latency_s": 4.550000016934064e-05
   },
   {
     "case_id": "A12",
@@ -1422,6 +1463,7 @@
           "customer_id": "C003",
           "limit": 5
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -1469,6 +1511,7 @@
         "arguments": {
           "category": "product_quality"
         },
+        "attempt": 1,
         "result": {
           "success": true,
           "data": {
@@ -1501,7 +1544,7 @@
     "llm_calls": 3,
     "tool_calls": 2,
     "tokens": 200,
-    "latency_s": 0.0023525000000290675
+    "latency_s": 0.0024453000000903558
   },
   {
     "case_id": "A12",
@@ -1570,6 +1613,6 @@
     "llm_calls": 1,
     "tool_calls": 2,
     "tokens": 100,
-    "latency_s": 6.0200000007171184e-05
+    "latency_s": 5.530000021281012e-05
   }
 ]

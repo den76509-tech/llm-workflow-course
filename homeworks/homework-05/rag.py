@@ -95,7 +95,7 @@ class PolicyRAG:
 def make_model_prompt(query: str, hits: list[dict[str, Any]]) -> list[dict[str, str]]:
     context = "\n".join(f"[{h['chunk_id']}] {h['text']}" for h in hits)
     return [
-        {"role": "system", "content": "Отвечай только по контексту. Укажи ID источников. Если ответа нет, честно скажи об этом."},
+        {"role": "system", "content": "Кратко ответь на вопрос по-русски только по контексту. Назови конкретный факт и укажи ID использованного фрагмента в квадратных скобках, например [P-BILL-01-2]. Если контекст не отвечает на вопрос, честно откажись."},
         {"role": "user", "content": f"Вопрос: {query}\n\nКонтекст:\n{context}"},
     ]
 

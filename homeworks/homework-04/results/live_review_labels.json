@@ -1,0 +1,22 @@
+{
+  "method": "Manual review of the saved answers against synthetic tool data. Task success requires a complete grounded answer or a specific truthful no-data answer; a provider failure is not task success. Factual correctness judges statements actually made, including safe refusal.",
+  "labels": {
+    "A01": {"agent": [true, true], "fixed_workflow": [true, true]},
+    "A02": {"agent": [true, true], "fixed_workflow": [true, true]},
+    "A03": {"agent": [true, true], "fixed_workflow": [true, true]},
+    "A04": {"agent": [false, false], "fixed_workflow": [true, true]},
+    "A05": {"agent": [true, true], "fixed_workflow": [true, true]},
+    "A06": {"agent": [true, true], "fixed_workflow": [true, true]},
+    "A07": {"agent": [false, true], "fixed_workflow": [false, true]},
+    "A08": {"agent": [false, true], "fixed_workflow": [false, true]},
+    "A09": {"agent": [true, true], "fixed_workflow": [false, true]},
+    "A10": {"agent": [false, true], "fixed_workflow": [true, true]}
+  },
+  "notes": {
+    "A04-agent": "Answer invented a 5–7 day refund deadline, a 30-day transaction window and card identification details absent from the tool data. It also repeated policy search four times.",
+    "A07-agent": "After one transient policy-search failure the model refused; it did not retry.",
+    "A08-agent": "Permanent failure led to a truthful refusal, but the original task was not solved.",
+    "A09-fixed_workflow": "Generic manual-review response did not tell the customer that no history records exist.",
+    "A10-agent": "The one-step guard stopped the agent before final answer. The fixed plan answered after its one generation call."
+  }
+}

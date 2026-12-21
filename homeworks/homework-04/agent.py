@@ -29,6 +29,18 @@ class AgentResult:
     latency_s: float = 0.0
 
 
+def unsupported_numbers(answer: str, query: str, trajectory: list[dict[str, Any]]) -> list[str]:
+    """Conservative guard against invented dates, amounts and deadlines."""
+    evidence = query + json.dumps([x["result"] for x in trajectory if x["event"] == "tool"], ensure_ascii=False)
+    available = {int(value) for value in re.findall(r"\d+", evidence)}
+    if "0.5" in evidence:
+        available.add(50)
+    if "1.0" in evidence:
+        available.add(100)
+    return sorted({value for value in re.findall(r"\d+", answer)
+                   if int(value) not in available and int(value) > 3})
+
+
 class FaultProvider:
     """Injects transient or permanent failures without changing the tool registry."""
 
@@ -102,14 +114,15 @@ class ScenarioModel:
         return ModelResponse(content=answer, prompt_tokens=50, completion_tokens=max(10, len(answer)//4))
 
 
-def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int = 8, max_repeats: int = 2) -> AgentResult:
+def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int = 8, max_repeats: int = 2, max_tool_calls: int = 12) -> AgentResult:
     started = time.perf_counter()
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": "Выбирай инструменты по необходимости. Используй только подтверждённые факты. При нехватке данных честно сообщи об этом."},
+        {"role": "system", "content": "Выбирай инструменты по необходимости. Не повторяй успешный поиск одного и того же регламента. Используй только подтверждённые факты, не добавляй вымышленные сроки, суммы и результаты действий. При нехватке данных честно сообщи об этом."},
         {"role": "user", "content": query},
     ]
     trajectory: list[dict[str, Any]] = []
     seen: dict[str, int] = {}
+    policy_cache: dict[str, dict[str, Any]] = {}
     tokens = 0
     for step in range(1, max_steps + 1):
         try:
@@ -125,18 +138,45 @@ def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int
                 and x["result"]["success"] and not x["result"]["data"]["records"]
                 for x in trajectory
             )
-            status = "insufficient_data" if missing_history else "success" if success else "insufficient_data"
+            missing_knowledge = any(
+                x["event"] == "tool" and x["name"] == "search_policy_knowledge"
+                and x["result"]["success"] and x["result"]["data"]["answer"]["abstained"]
+                for x in trajectory
+            )
+            status = "insufficient_data" if missing_history or missing_knowledge else "success" if success else "insufficient_data"
+            if status == "success":
+                unsupported = unsupported_numbers(response.content or "", query, trajectory)
+                if unsupported:
+                    trajectory.append({"step": step, "event": "guard", "reason": "unsupported_numbers", "values": unsupported})
+                    return AgentResult("ungrounded_answer", "В ответе обнаружены неподтверждённые числа; нужна ручная проверка.", trajectory, step, sum(x["event"] == "tool" for x in trajectory), tokens, time.perf_counter()-started)
             return AgentResult(status, response.content or "Ответ не получен.", trajectory, step, sum(x["event"] == "tool" for x in trajectory), tokens, time.perf_counter()-started)
         messages.append({"role": "assistant", "content": response.content, "tool_calls": [
             {"id": c.id, "type": "function", "function": {"name": c.name, "arguments": json.dumps(c.arguments, ensure_ascii=False)}} for c in response.tool_calls
         ]})
         for call in response.tool_calls:
+            if sum(x["event"] == "tool" for x in trajectory) >= max_tool_calls:
+                trajectory.append({"step": step, "event": "guard", "reason": "tool_call_limit"})
+                return AgentResult("tool_call_limit", "Достигнут лимит вызовов инструментов; нужна ручная проверка.", trajectory, step, max_tool_calls, tokens, time.perf_counter()-started)
             signature = json.dumps([call.name, call.arguments], sort_keys=True, ensure_ascii=False)
             seen[signature] = seen.get(signature, 0) + 1
             if seen[signature] > max_repeats:
                 trajectory.append({"step": step, "event": "guard", "reason": "repeat_limit"})
                 return AgentResult("repeat_limit", "Инструмент повторно не отвечает; передаю обращение на ручную проверку.", trajectory, step, sum(x["event"] == "tool" for x in trajectory), tokens, time.perf_counter()-started)
-            result = provider.call(call.name, call.arguments)
-            trajectory.append({"step": step, "event": "tool", "name": call.name, "arguments": call.arguments, "result": result})
+            cache_key = str(call.arguments.get("category")) if call.name == "search_policies" else ""
+            if cache_key and cache_key in policy_cache:
+                result = policy_cache[cache_key]
+                trajectory.append({"step": step, "event": "cache", "name": call.name, "arguments": call.arguments})
+                messages.append({"role": "tool", "tool_call_id": call.id, "name": call.name, "content": json.dumps(result, ensure_ascii=False)})
+                continue
+            for attempt in range(2):
+                try:
+                    result = provider.call(call.name, call.arguments)
+                except Exception as exc:
+                    result = {"success": False, "data": None, "error_code": "tool_execution_error", "message": type(exc).__name__}
+                trajectory.append({"step": step, "event": "tool", "name": call.name, "arguments": call.arguments, "attempt": attempt + 1, "result": result})
+                if result.get("error_code") != "temporary_unavailable" or attempt == 1:
+                    break
+            if cache_key and result.get("success"):
+                policy_cache[cache_key] = result
             messages.append({"role": "tool", "tool_call_id": call.id, "name": call.name, "content": json.dumps(result, ensure_ascii=False)})
     return AgentResult("step_limit", "Достигнут лимит шагов; нужна ручная проверка.", trajectory, max_steps, sum(x["event"] == "tool" for x in trajectory), tokens, time.perf_counter()-started)
