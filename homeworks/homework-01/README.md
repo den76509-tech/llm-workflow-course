@@ -180,6 +180,7 @@ homeworks/homework-01/
 Требуется Python 3.10 или новее.
 
 ```powershell
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-01
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1

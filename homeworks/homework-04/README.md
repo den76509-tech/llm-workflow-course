@@ -11,6 +11,7 @@
 Из корня репозитория установите зависимости ДЗ №3, затем:
 
 ```powershell
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-04
 python -m pip install -r ../homework-03/requirements.txt
 python run_experiment.py

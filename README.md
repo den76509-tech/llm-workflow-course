@@ -98,6 +98,7 @@ RAG по семи регламентам сравнен на 17 размечен
 Требуется Python 3.10 или новее.
 
 ```powershell
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-01
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -109,7 +110,11 @@ python run_experiment.py --backend mock
 Для запуска эксперимента ДЗ № 2:
 
 ```powershell
-cd ../homework-02
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
+cd homeworks/homework-02
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python run_structured_experiment.py --backend mock
 ```
@@ -117,7 +122,10 @@ python run_structured_experiment.py --backend mock
 Для запуска эксперимента ДЗ № 3:
 
 ```powershell
-cd ../homework-03
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
+cd homeworks/homework-03
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python run_tool_experiment.py
@@ -126,6 +134,9 @@ python run_tool_experiment.py
 Для запуска через OpenRouter ключ передаётся только через переменную окружения:
 
 ```powershell
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
+cd homeworks/homework-02
+.\.venv\Scripts\Activate.ps1
 $env:OPENROUTER_API_KEY = "ваш_ключ"
 $env:OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 python run_structured_experiment.py --backend openrouter

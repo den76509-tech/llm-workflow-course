@@ -63,6 +63,7 @@ Reranking и Multi-query Retrieval здесь не выбраны: при 21 ф�
 ## Запуск
 
 ```powershell
+cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-05
 python -m pip install -r requirements.txt
 python run_experiment.py
