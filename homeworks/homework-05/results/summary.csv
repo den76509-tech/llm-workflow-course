@@ -1,0 +1,5 @@
+﻿config,queries,hit_at_3,recall_at_3,mrr_at_3,refusal_accuracy,source_correctness,avg_latency_s,avg_context_chars
+baseline,17,1.0,1.0,0.967,1,0.941,0.00318,475.3
+hybrid,17,1.0,1.0,1.0,1,1,0.00291,479.6
+metadata,17,1.0,1.0,1.0,1,1,0.00295,454.2
+hybrid_metadata,17,1.0,1.0,1.0,1,1,0.00283,454.2

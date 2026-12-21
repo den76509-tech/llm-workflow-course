@@ -1,0 +1,14 @@
+[
+  {"id":"A01","query":"Какие правила billing при оплате?","expected_tools":["search_policies"],"scenario":"simple","expect_status":"success"},
+  {"id":"A02","query":"Покажи историю клиента C002.","expected_tools":["get_customer_history"],"scenario":"simple","expect_status":"success"},
+  {"id":"A03","query":"Какая статистика по delivery?","expected_tools":["calculate_review_statistics"],"scenario":"simple","expect_status":"success"},
+  {"id":"A04","query":"Клиент C004 жалуется на списание. Посмотри историю и правила billing.","expected_tools":["get_customer_history","search_policies"],"scenario":"multistep","expect_status":"success"},
+  {"id":"A05","query":"Проверь правила support и действие: передать старшему специалисту и дать срок ответа","expected_tools":["search_policies","validate_recommended_action"],"scenario":"multistep","expect_status":"success"},
+  {"id":"A06","query":"Клиент C001 жалуется на доставку. Посмотри историю и правила delivery, затем действие: проверить трекинг","expected_tools":["get_customer_history","search_policies","validate_recommended_action"],"scenario":"multistep","expect_status":"success"},
+  {"id":"A07","query":"Найди правила billing при оплате.","expected_tools":["search_policies","search_policies"],"scenario":"transient_failure","fault":"transient","expect_status":"success"},
+  {"id":"A08","query":"Найди правила billing при оплате.","expected_tools":["search_policies","search_policies"],"scenario":"permanent_failure","fault":"permanent","expect_status":"repeat_limit"},
+  {"id":"A09","query":"Покажи историю клиента C999.","expected_tools":["get_customer_history"],"scenario":"missing_data","expect_status":"insufficient_data"},
+  {"id":"A10","query":"Найди правила billing при оплате.","expected_tools":["search_policies"],"scenario":"step_limit","max_steps":1,"expect_status":"step_limit"},
+  {"id":"A11","query":"Какие правила packaging для коробки?","expected_tools":["search_policies"],"scenario":"simple","expect_status":"success"},
+  {"id":"A12","query":"Клиент C003: история и статистика по product_quality","expected_tools":["get_customer_history","calculate_review_statistics"],"scenario":"multistep","expect_status":"success"}
+]

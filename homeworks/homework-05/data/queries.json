@@ -1,0 +1,19 @@
+[
+  {"id":"R01","query":"Какой SLA при двойном списании?","category":"billing","relevant":["P-BILL-01"],"type":"fact"},
+  {"id":"R02","query":"Можно ли спрашивать полный номер карты при возврате?","category":"billing","relevant":["P-BILL-01"],"type":"prohibited"},
+  {"id":"R03","query":"Что делать, если деньги списали дважды?","category":"billing","relevant":["P-BILL-01"],"type":"paraphrase"},
+  {"id":"R04","query":"Сколько времени на ответ при задержке доставки?","category":"delivery","relevant":["P-DEL-01"],"type":"fact"},
+  {"id":"R05","query":"Разрешено ли раскрывать телефон курьера?","category":"delivery","relevant":["P-DEL-01"],"type":"prohibited"},
+  {"id":"R06","query":"Что проверить, когда посылка опаздывает?","category":"delivery","relevant":["P-DEL-01"],"type":"paraphrase"},
+  {"id":"R07","query":"Как эскалировать повторное обращение без ответа?","category":"support","relevant":["P-SUP-01"],"type":"fact"},
+  {"id":"R08","query":"Можно ли закрыть обращение без ответа?","category":"support","relevant":["P-SUP-01"],"type":"prohibited"},
+  {"id":"R09","query":"Что предложить при браке товара?","category":"product_quality","relevant":["P-QUAL-01"],"type":"fact"},
+  {"id":"R10","query":"Куда передать сведения о дефекте?","category":"product_quality","relevant":["P-QUAL-01"],"type":"paraphrase"},
+  {"id":"R11","query":"Можно ли просить пароль при сбое приложения?","category":"functionality","relevant":["P-FUNC-01"],"type":"prohibited"},
+  {"id":"R12","query":"Что делать с запросом новой функции и сроком релиза?","category":"functionality","relevant":["P-FUNC-01"],"type":"multi_chunk"},
+  {"id":"R13","query":"Что делать с помятой коробкой?","category":"packaging","relevant":["P-PACK-01"],"type":"fact"},
+  {"id":"R14","query":"Можно ли требовать фото документа при повреждении упаковки?","category":"packaging","relevant":["P-PACK-01"],"type":"prohibited"},
+  {"id":"R15","query":"Как обрабатывать общее пожелание пользователя?","category":"other","relevant":["P-GEN-01"],"type":"fact"},
+  {"id":"R16","query":"Какая погода завтра на Марсе?","category":null,"relevant":[],"type":"unanswerable"},
+  {"id":"R17","query":"Какой курс акций компании завтра?","category":null,"relevant":[],"type":"unanswerable"}
+]

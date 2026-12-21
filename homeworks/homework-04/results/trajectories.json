@@ -1,0 +1,1575 @@
+[
+  {
+    "case_id": "A01",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "регламент P-BILL-01, SLA 4 ч.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Какие правила billing при оплате?",
+          "category": "billing"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Какие правила billing при оплате?",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [],
+        "content": "регламент P-BILL-01, SLA 4 ч."
+      }
+    ],
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "tokens": 130,
+    "latency_s": 0.0027630999999814776
+  },
+  {
+    "case_id": "A01",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "search_policies",
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Какие правила billing при оплате?",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 7.489999995868857e-05
+  },
+  {
+    "case_id": "A02",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "обращений: 3.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "get_customer_history"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "get_customer_history",
+        "arguments": {
+          "customer_id": "C002",
+          "limit": 5
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C002",
+            "count": 3,
+            "records": [
+              {
+                "review_id": "H005",
+                "customer_id": "C002",
+                "date": "2026-11-20",
+                "category": "support",
+                "sentiment": "neutral",
+                "urgency": "medium",
+                "summary": "Запросил статус возврата.",
+                "resolved": false
+              },
+              {
+                "review_id": "H004",
+                "customer_id": "C002",
+                "date": "2026-11-02",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Возврат по прошлому заказу задержан.",
+                "resolved": false
+              },
+              {
+                "review_id": "H003",
+                "customer_id": "C002",
+                "date": "2026-09-11",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Повторное списание при оплате.",
+                "resolved": true
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [],
+        "content": "обращений: 3."
+      }
+    ],
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "tokens": 130,
+    "latency_s": 0.0027042000000392363
+  },
+  {
+    "case_id": "A02",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "get_customer_history",
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C002",
+            "count": 3,
+            "records": [
+              {
+                "review_id": "H005",
+                "customer_id": "C002",
+                "date": "2026-11-20",
+                "category": "support",
+                "sentiment": "neutral",
+                "urgency": "medium",
+                "summary": "Запросил статус возврата.",
+                "resolved": false
+              },
+              {
+                "review_id": "H004",
+                "customer_id": "C002",
+                "date": "2026-11-02",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Возврат по прошлому заказу задержан.",
+                "resolved": false
+              },
+              {
+                "review_id": "H003",
+                "customer_id": "C002",
+                "date": "2026-09-11",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Повторное списание при оплате.",
+                "resolved": true
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 3.4199999959128036e-05
+  },
+  {
+    "case_id": "A03",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "отзывов: 2.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "calculate_review_statistics"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "calculate_review_statistics",
+        "arguments": {
+          "category": "delivery"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "filters": {
+              "category": "delivery",
+              "sentiment": null
+            },
+            "total_reviews": 2,
+            "category_counts": {
+              "delivery": 2
+            },
+            "sentiment_counts": {
+              "negative": 1,
+              "positive": 1
+            },
+            "high_urgency_rate": 0.5,
+            "resolution_rate": 1.0
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [],
+        "content": "отзывов: 2."
+      }
+    ],
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "tokens": 130,
+    "latency_s": 0.001252500000020973
+  },
+  {
+    "case_id": "A03",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "calculate_review_statistics",
+        "result": {
+          "success": true,
+          "data": {
+            "filters": {
+              "category": "delivery",
+              "sentiment": null
+            },
+            "total_reviews": 2,
+            "category_counts": {
+              "delivery": 2
+            },
+            "sentiment_counts": {
+              "negative": 1,
+              "positive": 1
+            },
+            "high_urgency_rate": 0.5,
+            "resolution_rate": 1.0
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 3.440000000409782e-05
+  },
+  {
+    "case_id": "A04",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "обращений: 3; регламент P-BILL-01, SLA 4 ч.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "get_customer_history"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "get_customer_history",
+        "arguments": {
+          "customer_id": "C004",
+          "limit": 5
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C004",
+            "count": 3,
+            "records": [
+              {
+                "review_id": "H010",
+                "customer_id": "C004",
+                "date": "2026-11-04",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Повторно запросил возврат средств.",
+                "resolved": false
+              },
+              {
+                "review_id": "H009",
+                "customer_id": "C004",
+                "date": "2026-11-01",
+                "category": "support",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Не получил ответ по двойному списанию.",
+                "resolved": false
+              },
+              {
+                "review_id": "H008",
+                "customer_id": "C004",
+                "date": "2026-10-29",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Деньги списались два раза.",
+                "resolved": false
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Клиент C004 жалуется на списание. Посмотри историю и правила billing.",
+          "category": "billing"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Клиент C004 жалуется на списание. Посмотри историю и правила billing.",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 2
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 3,
+        "event": "model",
+        "tool_requests": [],
+        "content": "обращений: 3; регламент P-BILL-01, SLA 4 ч."
+      }
+    ],
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "tokens": 200,
+    "latency_s": 0.002186699999981556
+  },
+  {
+    "case_id": "A04",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "get_customer_history",
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C004",
+            "count": 3,
+            "records": [
+              {
+                "review_id": "H010",
+                "customer_id": "C004",
+                "date": "2026-11-04",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Повторно запросил возврат средств.",
+                "resolved": false
+              },
+              {
+                "review_id": "H009",
+                "customer_id": "C004",
+                "date": "2026-11-01",
+                "category": "support",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Не получил ответ по двойному списанию.",
+                "resolved": false
+              },
+              {
+                "review_id": "H008",
+                "customer_id": "C004",
+                "date": "2026-10-29",
+                "category": "billing",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Деньги списались два раза.",
+                "resolved": false
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "name": "search_policies",
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Клиент C004 жалуется на списание. Посмотри историю и правила billing.",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 2
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 2,
+    "tokens": 100,
+    "latency_s": 6.51999999945474e-05
+  },
+  {
+    "case_id": "A05",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "регламент P-SUP-01, SLA 8 ч; действие разрешено.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Проверь правила support и действие: передать старшему специалисту и дать срок ответа",
+          "category": "support"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Проверь правила support и действие: передать старшему специалисту и дать срок ответа",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-SUP-01",
+                "category": "support",
+                "title": "Эскалация обращений поддержки",
+                "sla_hours": 8,
+                "allowed_actions": [
+                  "передать старшему специалисту",
+                  "дать срок ответа",
+                  "связать обращения"
+                ],
+                "prohibited_actions": [
+                  "закрыть обращение без ответа",
+                  "обещать решение без проверки"
+                ],
+                "text": "Повторное обращение без ответа связывается с предыдущим и передаётся старшему специалисту. Клиенту сообщается конкретный срок следующего ответа, но не гарантируется результат до проверки.",
+                "relevance_score": 5
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [
+          "validate_recommended_action"
+        ],
+        "content": null
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "validate_recommended_action",
+        "arguments": {
+          "category": "support",
+          "action": "передать старшему специалисту и дать срок ответа"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "category": "support",
+            "action": "передать старшему специалисту и дать срок ответа",
+            "approved": true,
+            "matched_allowed": [
+              "передать старшему специалисту",
+              "дать срок ответа"
+            ],
+            "matched_prohibited": [],
+            "warnings": [],
+            "policy_id": "P-SUP-01"
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 3,
+        "event": "model",
+        "tool_requests": [],
+        "content": "регламент P-SUP-01, SLA 8 ч; действие разрешено."
+      }
+    ],
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "tokens": 202,
+    "latency_s": 0.0018833000000313405
+  },
+  {
+    "case_id": "A05",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "search_policies",
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Проверь правила support и действие: передать старшему специалисту и дать срок ответа",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-SUP-01",
+                "category": "support",
+                "title": "Эскалация обращений поддержки",
+                "sla_hours": 8,
+                "allowed_actions": [
+                  "передать старшему специалисту",
+                  "дать срок ответа",
+                  "связать обращения"
+                ],
+                "prohibited_actions": [
+                  "закрыть обращение без ответа",
+                  "обещать решение без проверки"
+                ],
+                "text": "Повторное обращение без ответа связывается с предыдущим и передаётся старшему специалисту. Клиенту сообщается конкретный срок следующего ответа, но не гарантируется результат до проверки.",
+                "relevance_score": 5
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "name": "validate_recommended_action",
+        "result": {
+          "success": true,
+          "data": {
+            "category": "support",
+            "action": "передать старшему специалисту и дать срок ответа",
+            "approved": true,
+            "matched_allowed": [
+              "передать старшему специалисту",
+              "дать срок ответа"
+            ],
+            "matched_prohibited": [],
+            "warnings": [],
+            "policy_id": "P-SUP-01"
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 2,
+    "tokens": 100,
+    "latency_s": 6.060000004026733e-05
+  },
+  {
+    "case_id": "A06",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "обращений: 2; регламент P-DEL-01, SLA 12 ч; действие разрешено.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "get_customer_history"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "get_customer_history",
+        "arguments": {
+          "customer_id": "C001",
+          "limit": 5
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C001",
+            "count": 2,
+            "records": [
+              {
+                "review_id": "H002",
+                "customer_id": "C001",
+                "date": "2026-10-18",
+                "category": "support",
+                "sentiment": "positive",
+                "urgency": "low",
+                "summary": "Поддержка быстро уточнила новый срок.",
+                "resolved": true
+              },
+              {
+                "review_id": "H001",
+                "customer_id": "C001",
+                "date": "2026-10-01",
+                "category": "delivery",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Заказ задержался на пять дней.",
+                "resolved": true
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Клиент C001 жалуется на доставку. Посмотри историю и правила delivery, затем действие: проверить трекинг",
+          "category": "delivery"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Клиент C001 жалуется на доставку. Посмотри историю и правила delivery, затем действие: проверить трекинг",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-DEL-01",
+                "category": "delivery",
+                "title": "Задержка доставки",
+                "sla_hours": 12,
+                "allowed_actions": [
+                  "проверить трекинг",
+                  "уточнить новый срок",
+                  "предложить компенсацию по правилам"
+                ],
+                "prohibited_actions": [
+                  "обещать доставку сегодня без подтверждения",
+                  "раскрывать телефон курьера"
+                ],
+                "text": "При задержке проверяется трекинг и подтверждённый новый срок. Компенсация предлагается только по действующим правилам сервиса. Контактные данные курьера не раскрываются.",
+                "relevance_score": 2
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 3,
+        "event": "model",
+        "tool_requests": [
+          "validate_recommended_action"
+        ],
+        "content": null
+      },
+      {
+        "step": 3,
+        "event": "tool",
+        "name": "validate_recommended_action",
+        "arguments": {
+          "category": "delivery",
+          "action": "проверить трекинг"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "category": "delivery",
+            "action": "проверить трекинг",
+            "approved": true,
+            "matched_allowed": [
+              "проверить трекинг"
+            ],
+            "matched_prohibited": [],
+            "warnings": [],
+            "policy_id": "P-DEL-01"
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 4,
+        "event": "model",
+        "tool_requests": [],
+        "content": "обращений: 2; регламент P-DEL-01, SLA 12 ч; действие разрешено."
+      }
+    ],
+    "llm_calls": 4,
+    "tool_calls": 3,
+    "tokens": 275,
+    "latency_s": 0.0025402999999641906
+  },
+  {
+    "case_id": "A06",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "get_customer_history",
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C001",
+            "count": 2,
+            "records": [
+              {
+                "review_id": "H002",
+                "customer_id": "C001",
+                "date": "2026-10-18",
+                "category": "support",
+                "sentiment": "positive",
+                "urgency": "low",
+                "summary": "Поддержка быстро уточнила новый срок.",
+                "resolved": true
+              },
+              {
+                "review_id": "H001",
+                "customer_id": "C001",
+                "date": "2026-10-01",
+                "category": "delivery",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Заказ задержался на пять дней.",
+                "resolved": true
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "name": "search_policies",
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Клиент C001 жалуется на доставку. Посмотри историю и правила delivery, затем действие: проверить трекинг",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-DEL-01",
+                "category": "delivery",
+                "title": "Задержка доставки",
+                "sla_hours": 12,
+                "allowed_actions": [
+                  "проверить трекинг",
+                  "уточнить новый срок",
+                  "предложить компенсацию по правилам"
+                ],
+                "prohibited_actions": [
+                  "обещать доставку сегодня без подтверждения",
+                  "раскрывать телефон курьера"
+                ],
+                "text": "При задержке проверяется трекинг и подтверждённый новый срок. Компенсация предлагается только по действующим правилам сервиса. Контактные данные курьера не раскрываются.",
+                "relevance_score": 2
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "name": "validate_recommended_action",
+        "result": {
+          "success": true,
+          "data": {
+            "category": "delivery",
+            "action": "проверить трекинг",
+            "approved": true,
+            "matched_allowed": [
+              "проверить трекинг"
+            ],
+            "matched_prohibited": [],
+            "warnings": [],
+            "policy_id": "P-DEL-01"
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 3,
+    "tokens": 100,
+    "latency_s": 7.150000004685353e-05
+  },
+  {
+    "case_id": "A07",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "регламент P-BILL-01, SLA 4 ч.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Найди правила billing при оплате.",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 3,
+        "event": "model",
+        "tool_requests": [],
+        "content": "регламент P-BILL-01, SLA 4 ч."
+      }
+    ],
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "tokens": 200,
+    "latency_s": 0.0019024999999714964
+  },
+  {
+    "case_id": "A07",
+    "architecture": "fixed_workflow",
+    "status": "tool_error",
+    "trajectory": [
+      {
+        "name": "search_policies",
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 7.400000015422847e-06
+  },
+  {
+    "case_id": "A08",
+    "architecture": "agent",
+    "status": "repeat_limit",
+    "answer": "Инструмент повторно не отвечает; передаю обращение на ручную проверку.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      },
+      {
+        "step": 3,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 3,
+        "event": "guard",
+        "reason": "repeat_limit"
+      }
+    ],
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "tokens": 210,
+    "latency_s": 0.0021539999999617976
+  },
+  {
+    "case_id": "A08",
+    "architecture": "fixed_workflow",
+    "status": "tool_error",
+    "trajectory": [
+      {
+        "name": "search_policies",
+        "result": {
+          "success": false,
+          "data": null,
+          "error_code": "temporary_unavailable",
+          "message": "Сервис регламентов временно недоступен."
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 1.020000001972221e-05
+  },
+  {
+    "case_id": "A09",
+    "architecture": "agent",
+    "status": "insufficient_data",
+    "answer": "Истории клиента нет. Не буду делать вывод о прошлых обращениях.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "get_customer_history"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "get_customer_history",
+        "arguments": {
+          "customer_id": "C999",
+          "limit": 5
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C999",
+            "count": 0,
+            "records": []
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [],
+        "content": "Истории клиента нет. Не буду делать вывод о прошлых обращениях."
+      }
+    ],
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "tokens": 135,
+    "latency_s": 0.0013466999999991458
+  },
+  {
+    "case_id": "A09",
+    "architecture": "fixed_workflow",
+    "status": "insufficient_data",
+    "trajectory": [
+      {
+        "name": "get_customer_history",
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C999",
+            "count": 0,
+            "records": []
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 2.7700000032382377e-05
+  },
+  {
+    "case_id": "A10",
+    "architecture": "agent",
+    "status": "step_limit",
+    "answer": "Достигнут лимит шагов; нужна ручная проверка.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Найди правила billing при оплате.",
+          "category": "billing"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Найди правила billing при оплате.",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 70,
+    "latency_s": 0.0006969000000367487
+  },
+  {
+    "case_id": "A10",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "search_policies",
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Найди правила billing при оплате.",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-BILL-01",
+                "category": "billing",
+                "title": "Двойное списание и возврат средств",
+                "sla_hours": 4,
+                "allowed_actions": [
+                  "проверить транзакции",
+                  "отменить повторное списание",
+                  "сообщить срок возврата"
+                ],
+                "prohibited_actions": [
+                  "запросить полный номер карты",
+                  "обещать мгновенный возврат"
+                ],
+                "text": "При повторном списании обращение получает высокий приоритет. Сотрудник проверяет обе транзакции, отменяет дубль при подтверждении и сообщает клиенту реалистичный срок возврата. Полный номер карты и коды подтверждения запрашивать запрещено.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 4.669999998441199e-05
+  },
+  {
+    "case_id": "A11",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "регламент P-PACK-01, SLA 24 ч.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "search_policies"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "search_policies",
+        "arguments": {
+          "query": "Какие правила packaging для коробки?",
+          "category": "packaging"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Какие правила packaging для коробки?",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-PACK-01",
+                "category": "packaging",
+                "title": "Повреждение упаковки",
+                "sla_hours": 24,
+                "allowed_actions": [
+                  "запросить фото упаковки",
+                  "проверить сохранность товара",
+                  "предложить компенсацию"
+                ],
+                "prohibited_actions": [
+                  "требовать публикацию фото документа",
+                  "отказать без проверки товара"
+                ],
+                "text": "При повреждении упаковки проверяется сохранность товара. Можно запросить фото коробки без документов и персональных данных, затем предложить компенсацию по результату проверки.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [],
+        "content": "регламент P-PACK-01, SLA 24 ч."
+      }
+    ],
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "tokens": 130,
+    "latency_s": 0.0013955000000009932
+  },
+  {
+    "case_id": "A11",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "search_policies",
+        "result": {
+          "success": true,
+          "data": {
+            "query": "Какие правила packaging для коробки?",
+            "count": 1,
+            "matches": [
+              {
+                "policy_id": "P-PACK-01",
+                "category": "packaging",
+                "title": "Повреждение упаковки",
+                "sla_hours": 24,
+                "allowed_actions": [
+                  "запросить фото упаковки",
+                  "проверить сохранность товара",
+                  "предложить компенсацию"
+                ],
+                "prohibited_actions": [
+                  "требовать публикацию фото документа",
+                  "отказать без проверки товара"
+                ],
+                "text": "При повреждении упаковки проверяется сохранность товара. Можно запросить фото коробки без документов и персональных данных, затем предложить компенсацию по результату проверки.",
+                "relevance_score": 1
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "tokens": 100,
+    "latency_s": 4.139999998642452e-05
+  },
+  {
+    "case_id": "A12",
+    "architecture": "agent",
+    "status": "success",
+    "answer": "обращений: 2; отзывов: 2.",
+    "trajectory": [
+      {
+        "step": 1,
+        "event": "model",
+        "tool_requests": [
+          "get_customer_history"
+        ],
+        "content": null
+      },
+      {
+        "step": 1,
+        "event": "tool",
+        "name": "get_customer_history",
+        "arguments": {
+          "customer_id": "C003",
+          "limit": 5
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C003",
+            "count": 2,
+            "records": [
+              {
+                "review_id": "H007",
+                "customer_id": "C003",
+                "date": "2026-09-03",
+                "category": "packaging",
+                "sentiment": "mixed",
+                "urgency": "medium",
+                "summary": "Коробка помята, товар цел.",
+                "resolved": true
+              },
+              {
+                "review_id": "H006",
+                "customer_id": "C003",
+                "date": "2026-08-15",
+                "category": "product_quality",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Товар перестал работать через неделю.",
+                "resolved": true
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 2,
+        "event": "model",
+        "tool_requests": [
+          "calculate_review_statistics"
+        ],
+        "content": null
+      },
+      {
+        "step": 2,
+        "event": "tool",
+        "name": "calculate_review_statistics",
+        "arguments": {
+          "category": "product_quality"
+        },
+        "result": {
+          "success": true,
+          "data": {
+            "filters": {
+              "category": "product_quality",
+              "sentiment": null
+            },
+            "total_reviews": 2,
+            "category_counts": {
+              "product_quality": 2
+            },
+            "sentiment_counts": {
+              "negative": 1,
+              "positive": 1
+            },
+            "high_urgency_rate": 0.5,
+            "resolution_rate": 1.0
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "step": 3,
+        "event": "model",
+        "tool_requests": [],
+        "content": "обращений: 2; отзывов: 2."
+      }
+    ],
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "tokens": 200,
+    "latency_s": 0.0023525000000290675
+  },
+  {
+    "case_id": "A12",
+    "architecture": "fixed_workflow",
+    "status": "success",
+    "trajectory": [
+      {
+        "name": "get_customer_history",
+        "result": {
+          "success": true,
+          "data": {
+            "customer_id": "C003",
+            "count": 2,
+            "records": [
+              {
+                "review_id": "H007",
+                "customer_id": "C003",
+                "date": "2026-09-03",
+                "category": "packaging",
+                "sentiment": "mixed",
+                "urgency": "medium",
+                "summary": "Коробка помята, товар цел.",
+                "resolved": true
+              },
+              {
+                "review_id": "H006",
+                "customer_id": "C003",
+                "date": "2026-08-15",
+                "category": "product_quality",
+                "sentiment": "negative",
+                "urgency": "high",
+                "summary": "Товар перестал работать через неделю.",
+                "resolved": true
+              }
+            ]
+          },
+          "error_code": null,
+          "message": null
+        }
+      },
+      {
+        "name": "calculate_review_statistics",
+        "result": {
+          "success": true,
+          "data": {
+            "filters": {
+              "category": "product_quality",
+              "sentiment": null
+            },
+            "total_reviews": 2,
+            "category_counts": {
+              "product_quality": 2
+            },
+            "sentiment_counts": {
+              "negative": 1,
+              "positive": 1
+            },
+            "high_urgency_rate": 0.5,
+            "resolution_rate": 1.0
+          },
+          "error_code": null,
+          "message": null
+        }
+      }
+    ],
+    "llm_calls": 1,
+    "tool_calls": 2,
+    "tokens": 100,
+    "latency_s": 6.0200000007171184e-05
+  }
+]
