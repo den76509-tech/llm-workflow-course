@@ -133,6 +133,15 @@ def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int
         trajectory.append({"step": step, "event": "model", "tool_requests": [x.name for x in response.tool_calls], "content": response.content})
         if not response.tool_calls:
             success = any(x["event"] == "tool" and x["result"]["success"] for x in trajectory)
+            latest_results: dict[str, dict[str, Any]] = {}
+            for item in trajectory:
+                if item["event"] == "tool":
+                    latest_results[item["name"]] = item["result"]
+            unresolved_error = any(not item["success"] for item in latest_results.values())
+            empty_policy_search = any(
+                name == "search_policies" and result["success"] and not result["data"]["matches"]
+                for name, result in latest_results.items()
+            )
             missing_history = any(
                 x["event"] == "tool" and x["name"] == "get_customer_history"
                 and x["result"]["success"] and not x["result"]["data"]["records"]
@@ -143,7 +152,7 @@ def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int
                 and x["result"]["success"] and x["result"]["data"]["answer"]["abstained"]
                 for x in trajectory
             )
-            status = "insufficient_data" if missing_history or missing_knowledge else "success" if success else "insufficient_data"
+            status = "insufficient_data" if (missing_history or missing_knowledge or unresolved_error or empty_policy_search) else "success" if success else "insufficient_data"
             if status == "success":
                 unsupported = unsupported_numbers(response.content or "", query, trajectory)
                 if unsupported:

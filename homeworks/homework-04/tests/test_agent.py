@@ -18,6 +18,16 @@ class RepeatedPolicyModel:
         return ModelResponse(content="Регламент P-BILL-01 найден.")
 
 
+class OneSuccessfulThenFailedModel:
+    def complete(self, messages, tools):
+        calls = sum(m["role"] == "tool" for m in messages)
+        if calls == 0:
+            return ModelResponse(tool_calls=[ToolCallRequest(id="history", name="get_customer_history", arguments={"customer_id": "C002"})])
+        if calls == 1:
+            return ModelResponse(tool_calls=[ToolCallRequest(id="policy", name="search_policies", arguments={"query": "оплата", "category": "billing"})])
+        return ModelResponse(content="Нельзя подтвердить регламент.")
+
+
 class AgentTests(unittest.TestCase):
     def test_transient_failure_is_retried_once(self):
         result = run_agent("Найди правила billing при оплате.", ScenarioModel(), FaultProvider("transient"))
@@ -37,6 +47,10 @@ class AgentTests(unittest.TestCase):
     def test_step_limit_stops_agent(self):
         result = run_agent("Найди правила billing при оплате.", ScenarioModel(), FaultProvider(), max_steps=1)
         self.assertEqual(result.status, "step_limit")
+
+    def test_partial_tool_success_is_not_task_success(self):
+        result = run_agent("История C002 и правила billing", OneSuccessfulThenFailedModel(), FaultProvider("permanent"))
+        self.assertEqual(result.status, "insufficient_data")
 
 
 if __name__ == "__main__":
