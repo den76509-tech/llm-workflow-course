@@ -62,6 +62,8 @@ Reranking и Multi-query Retrieval здесь не выбраны: при 21 ф�
 
 ## Запуск
 
+Путь в первой команде указан для компьютера автора. На другом компьютере замените его на путь к скачанному репозиторию.
+
 ```powershell
 cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-05

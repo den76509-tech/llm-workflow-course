@@ -179,6 +179,8 @@ homeworks/homework-01/
 
 Требуется Python 3.10 или новее.
 
+Путь в первой команде указан для компьютера автора. На другом компьютере замените его на путь к скачанному репозиторию.
+
 ```powershell
 cd "C:\Users\Arinathebest\Documents\ChatGPT\ДЗ по вузу"
 cd homeworks/homework-01
