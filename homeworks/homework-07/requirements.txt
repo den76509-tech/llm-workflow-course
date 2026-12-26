@@ -1,0 +1,4 @@
+pydantic>=2.8,<3
+fastembed>=0.7,<1
+numpy>=1.26,<3
+mcp>=1.29,<2

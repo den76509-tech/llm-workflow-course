@@ -11,12 +11,12 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "homework-04"))
 
-from agent import FaultProvider, ScenarioModel, run_agent  # noqa: E402
+from agent import AgentResult, FaultProvider, ScenarioModel, run_agent  # noqa: E402
 
 
 ALLOWED_VALUES = {
@@ -184,18 +184,30 @@ class MemoryAgent:
         return [message for user, assistant in turns for message in
                 ({"role": "user", "content": user}, {"role": "assistant", "content": assistant})]
 
-    def ask(self, user_id: str, session_id: str, query: str) -> MemoryAnswer:
+    def ask(self, user_id: str, session_id: str, query: str, *,
+            provider: Callable[[], FaultProvider] = FaultProvider,
+            observe: Callable[..., None] | None = None,
+            finish: Callable[[AgentResult], AgentResult] | None = None,
+            model: Any | None = None) -> MemoryAnswer:
         _validate_id(user_id, "C")
         _validate_id(session_id, "S")
         if not 3 <= len(query) <= 500:
             raise ValueError("Query length must be 3..500")
         started = time.perf_counter()
+        stage_start = time.perf_counter()
         records = self.store.relevant(user_id, query) if self.use_memory else []
+        if observe:
+            observe("memory", stage_start, "ok", records=len(records))
         context = "Проверенные предпочтения клиента: " + "; ".join(
             f"{item.key}={item.value}" for item in records) if records else ""
+        stage_start = time.perf_counter()
         history = self._history(user_id, session_id)
-        tracked_model = _TrackingModel(self.model)
-        result = run_agent(query, tracked_model, FaultProvider(), context=context, prior_messages=history)
+        if observe:
+            observe("history", stage_start, "ok", messages=len(history))
+        tracked_model = _TrackingModel(self.model if model is None else model)
+        result = run_agent(query, tracked_model, provider(), context=context, prior_messages=history)
+        if finish:
+            result = finish(result)
         if result.status in {"success", "insufficient_data"}:
             self.sessions.setdefault((user_id, session_id), []).append((query, result.answer))
         return MemoryAnswer(result.status, result.answer, [x.key for x in records],

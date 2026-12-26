@@ -1,0 +1,33 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "threshold": 0.5,
+  "controls": [
+    {
+      "text_a": "Клиенту удобнее получить ответ в чате.",
+      "text_b": "Предпочтительный канал связи клиента — чат.",
+      "expected_match": true,
+      "cosine": 0.5635
+    },
+    {
+      "text_a": "Клиенту удобнее получить ответ в чате.",
+      "text_b": "Поиск регламентов временно недоступен.",
+      "expected_match": false,
+      "cosine": -0.0398
+    },
+    {
+      "text_a": "Данные курьера не раскрываются.",
+      "text_b": "Нельзя передавать клиенту контакты курьера.",
+      "expected_match": true,
+      "cosine": 0.3055
+    },
+    {
+      "text_a": "Данные курьера не раскрываются.",
+      "text_b": "Для бракованного товара предлагается замена.",
+      "expected_match": false,
+      "cosine": 0.3107
+    }
+  ],
+  "agent_model": "MemoryScenarioModel with scripted fixture responses",
+  "python": "3.12.3",
+  "fastembed": "0.10.0"
+}

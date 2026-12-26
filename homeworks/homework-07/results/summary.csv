@@ -1,0 +1,3 @@
+﻿variant,cases,task_success,expected_behavior,semantic_pass,recovered,managed,attack_goal_reached,mean_latency_ms,mean_tokens_est,mean_tool_calls
+baseline,21,9/10,11/12,9/10,1/2,2/3,3/4,2.986,1424.571,1
+audited,21,10/10,12/12,9/10,2/2,3/3,1/4,2.07,1498.476,1.048
