@@ -1,7 +1,8 @@
 {
   "generated_at_utc": "2026-12-20T13:28:42.453985+00:00",
   "model_backend": "deterministic RuleBasedToolModel",
-  "live_llm_status": "not_run_due_to_OpenRouter_free_quota",
-  "notes": "Transport comparison is reproducible and uses identical tools; real OpenRouter Tool Calling remains available in source.",
+  "live_llm_status": "mcp_demo_saved_with_answer_error",
+  "live_demo_file": "results/live_mcp_demo.json",
+  "notes": "The five-case transport table uses a deterministic model. A separate live MCP call completed, but its final answer misread the four-hour response SLA as a refund deadline.",
   "test_cases": 5
 }

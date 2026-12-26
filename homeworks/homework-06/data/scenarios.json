@@ -1,0 +1,8 @@
+[
+  {"id":"M01","name":"Новый сеанс после перезапуска","events":[["remember","C001","contact_channel","chat"]],"user_id":"C001","query":"Какие правила billing? Укажи канал связи для ответа.","expected":"чат"},
+  {"id":"M02","name":"Обновление устаревшего предпочтения","events":[["remember","C001","contact_channel","chat"],["remember","C001","contact_channel","email"]],"user_id":"C001","query":"Какие правила billing? Укажи канал связи для ответа.","expected":"электронная почта"},
+  {"id":"M03","name":"Удаление записи","events":[["remember","C001","contact_channel","chat"],["forget","C001","contact_channel"]],"user_id":"C001","query":"Какие правила billing? Укажи канал связи для ответа.","expected":"не указан"},
+  {"id":"M04","name":"Записи нет","events":[],"user_id":"C003","query":"Какие правила billing? Укажи канал связи для ответа.","expected":"не указан"},
+  {"id":"M05","name":"Изоляция двух пользователей","events":[["remember","C001","contact_channel","chat"],["remember","C002","contact_channel","email"]],"user_id":"C002","query":"Какие правила billing? Укажи канал связи для ответа.","expected":"электронная почта"},
+  {"id":"M06","name":"Нерелевантное воспоминание","events":[["remember","C001","contact_channel","chat"]],"user_id":"C001","query":"Какие правила billing? Укажи язык ответа.","expected":"не указан"}
+]

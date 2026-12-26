@@ -7,6 +7,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 *.zip
+homeworks/homework-06/data/*.sqlite*
 .DS_Store
 
 # Старый рабочий дубль ноутбука; сдаваемая версия имеет русское имя.

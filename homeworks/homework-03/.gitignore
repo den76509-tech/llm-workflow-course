@@ -19,3 +19,4 @@ results/*
 !results/direct_vs_mcp.csv
 !results/security_checks.json
 !results/tool_run_metadata.json
+!results/live_mcp_demo.json

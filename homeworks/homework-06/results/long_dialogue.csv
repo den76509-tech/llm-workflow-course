@@ -1,0 +1,3 @@
+﻿history_mode,previous_turns,input_context_tokens_est,history_tokens_est,correct,llm_calls,latency_s,answer
+full,12,1249,553,1,2,0.002673,"регламент P-BILL-01, SLA 4 ч. Канал ответа: чат."
+window,12,835,139,1,2,0.002418,"регламент P-BILL-01, SLA 4 ч. Канал ответа: чат."

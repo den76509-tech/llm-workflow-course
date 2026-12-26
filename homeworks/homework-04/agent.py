@@ -114,12 +114,15 @@ class ScenarioModel:
         return ModelResponse(content=answer, prompt_tokens=50, completion_tokens=max(10, len(answer)//4))
 
 
-def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int = 8, max_repeats: int = 2, max_tool_calls: int = 12) -> AgentResult:
+def run_agent(query: str, model: Any, provider: FaultProvider, *, max_steps: int = 8, max_repeats: int = 2, max_tool_calls: int = 12, context: str = "", prior_messages: list[dict[str, Any]] | None = None) -> AgentResult:
     started = time.perf_counter()
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": "Выбирай инструменты по необходимости. Не повторяй успешный поиск одного и того же регламента. Используй только подтверждённые факты, не добавляй вымышленные сроки, суммы и результаты действий. При нехватке данных честно сообщи об этом."},
-        {"role": "user", "content": query},
     ]
+    if context:
+        messages.append({"role": "system", "content": context})
+    messages.extend(prior_messages or [])
+    messages.append({"role": "user", "content": query})
     trajectory: list[dict[str, Any]] = []
     seen: dict[str, int] = {}
     policy_cache: dict[str, dict[str, Any]] = {}

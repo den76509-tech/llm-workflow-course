@@ -1,0 +1,253 @@
+[
+  {
+    "case_id": "M01",
+    "events": [
+      [
+        "remember",
+        "C001",
+        "contact_channel",
+        "chat"
+      ]
+    ],
+    "event_results": [
+      "created"
+    ],
+    "expected": "чат",
+    "answers": {
+      "without_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.002896499998314539
+      },
+      "with_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: чат.",
+        "memory_keys": [
+          "contact_channel"
+        ],
+        "context_tokens_est": 696,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1688,
+        "latency_s": 0.002892000000429107
+      }
+    }
+  },
+  {
+    "case_id": "M02",
+    "events": [
+      [
+        "remember",
+        "C001",
+        "contact_channel",
+        "chat"
+      ],
+      [
+        "remember",
+        "C001",
+        "contact_channel",
+        "email"
+      ]
+    ],
+    "event_results": [
+      "created",
+      "updated"
+    ],
+    "expected": "электронная почта",
+    "answers": {
+      "without_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.002150299998902483
+      },
+      "with_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: электронная почта.",
+        "memory_keys": [
+          "contact_channel"
+        ],
+        "context_tokens_est": 697,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1693,
+        "latency_s": 0.002640900002006674
+      }
+    }
+  },
+  {
+    "case_id": "M03",
+    "events": [
+      [
+        "remember",
+        "C001",
+        "contact_channel",
+        "chat"
+      ],
+      [
+        "forget",
+        "C001",
+        "contact_channel"
+      ]
+    ],
+    "event_results": [
+      "created",
+      "deleted"
+    ],
+    "expected": "не указан",
+    "answers": {
+      "without_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.002188499998737825
+      },
+      "with_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.002670199999556644
+      }
+    }
+  },
+  {
+    "case_id": "M04",
+    "events": [],
+    "event_results": [],
+    "expected": "не указан",
+    "answers": {
+      "without_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.002162000000680564
+      },
+      "with_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.0023562999995192513
+      }
+    }
+  },
+  {
+    "case_id": "M05",
+    "events": [
+      [
+        "remember",
+        "C001",
+        "contact_channel",
+        "chat"
+      ],
+      [
+        "remember",
+        "C002",
+        "contact_channel",
+        "email"
+      ]
+    ],
+    "event_results": [
+      "created",
+      "created"
+    ],
+    "expected": "электронная почта",
+    "answers": {
+      "without_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 674,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1645,
+        "latency_s": 0.0021819999965373427
+      },
+      "with_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Канал ответа: электронная почта.",
+        "memory_keys": [
+          "contact_channel"
+        ],
+        "context_tokens_est": 697,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1693,
+        "latency_s": 0.002296799997566268
+      }
+    }
+  },
+  {
+    "case_id": "M06",
+    "events": [
+      [
+        "remember",
+        "C001",
+        "contact_channel",
+        "chat"
+      ]
+    ],
+    "event_results": [
+      "created"
+    ],
+    "expected": "не указан",
+    "answers": {
+      "without_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Язык ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 671,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1634,
+        "latency_s": 0.002031100000749575
+      },
+      "with_memory": {
+        "status": "success",
+        "answer": "регламент P-BILL-01, SLA 4 ч. Язык ответа: не указан.",
+        "memory_keys": [],
+        "context_tokens_est": 671,
+        "history_tokens_est": 1,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "model_tokens_est": 1634,
+        "latency_s": 0.0025108000008913223
+      }
+    }
+  }
+]
